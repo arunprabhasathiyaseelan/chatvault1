@@ -19,7 +19,7 @@ from database import (
     update_question,
     delete_question
 )
-from smart_search import search_similar_questions
+
 
 app = Flask(__name__)
 init_db()
@@ -37,10 +37,16 @@ def home():
     all_questions = get_all_questions()
 
     # AI search
-    if search_query:
-        questions = search_similar_questions(search_query, all_questions)
-    else:
-        questions = all_questions
+  if search_query:
+    search_text = search_query.lower()
+
+    questions = [
+        q for q in all_questions
+        if search_text in (q["question"] or "").lower()
+        or search_text in (q["answer"] or "").lower()
+    ]
+else:
+    questions = all_questions  
 
     # Category filter
     if category_filter != "all":

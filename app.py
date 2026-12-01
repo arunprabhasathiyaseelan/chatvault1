@@ -30,51 +30,47 @@ app.secret_key = "chatvault-local-secret-key"
 
 @app.route("/")
 def home():
+
+@app.route("/")
+def home():
     search_query = request.args.get("q", "").strip()
     category_filter = request.args.get("category", "all")
     bookmark_filter = request.args.get("bookmarked", "0")
 
     all_questions = get_all_questions()
 
-    # AI search
-  if search_query:
-    search_text = search_query.lower()
+    if search_query:
+        search_text = search_query.lower()
 
-    questions = [
-        q for q in all_questions
-        if search_text in (q["question"] or "").lower()
-        or search_text in (q["answer"] or "").lower()
-    ]
-else:
-    questions = all_questions  
+        questions = [
+            q for q in all_questions
+            if search_text in (q["question"] or "").lower()
+            or search_text in (q["answer"] or "").lower()
+        ]
+    else:
+        questions = all_questions
 
-    # Category filter
     if category_filter != "all":
         questions = [
             q for q in questions
             if q["category"] == category_filter
         ]
 
-    # Bookmark filter
     if bookmark_filter == "1":
         questions = [
             q for q in questions
             if q["is_bookmarked"] == 1
         ]
 
-    # Dashboard statistics
     total_questions = len(all_questions)
 
     categories = set(
-        q["category"] for q in all_questions
-        if q["category"]
+        q["category"] for q in all_questions if q["category"]
     )
-
     total_categories = len(categories)
 
     total_bookmarks = sum(
-        1 for q in all_questions
-        if q["is_bookmarked"] == 1
+        1 for q in all_questions if q["is_bookmarked"] == 1
     )
 
     return render_template(

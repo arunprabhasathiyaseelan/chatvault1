@@ -25,12 +25,6 @@ app = Flask(__name__)
 init_db()
 add_sample_data()
 app.secret_key = "chatvault-local-secret-key"
-
-
-
-@app.route("/")
-def home():
-
 @app.route("/")
 def home():
     search_query = request.args.get("q", "").strip()

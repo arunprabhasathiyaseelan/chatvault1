@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Question | ChatVault</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="main-content">
+
+    <section class="search-section">
+
+        <h1>Edit Question</h1>
+
+        <form method="POST">
+
+            <label>Question</label>
+
+            <input
+                type="text"
+                name="question"
+                value="{{ question['question'] }}"
+                required
+            >
+
+            <br><br>
+
+            <label>Answer</label>
+
+            <textarea
+                name="answer"
+                rows="6"
+                style="width:100%; padding:15px;"
+                required
+            >{{ question['answer'] }}</textarea>
+
+            <br><br>
+
+            <label>Category</label>
+
+            <select name="category" style="width:100%; padding:12px;" required>
+
+                {% for category in ['Docker', 'Python', 'Kubernetes', 'Programming', 'Imported', 'General'] %}
+
+                <option value="{{ category }}"
+                    {% if question['category'] == category %}selected{% endif %}>
+                    {{ category }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <br><br>
+
+            <button type="submit" class="import-btn">
+                Save Changes
+            </button>
+
+            <a href="{{ url_for('home') }}">
+                Cancel
+            </a>
+
+        </form>
+
+    </section>
+
+</div>
+
+</body>
+</html>
